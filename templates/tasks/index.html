@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — IT Company Task Manager{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 m-0">IT Company Task Manager</h1>
+    <span class="text-muted small">Session visits: {{ num_visits }}</span>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <div class="text-muted small">Total tasks</div>
+          <div class="h2 mt-1 mb-0">{{ num_tasks }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <div class="text-muted small">Active tasks</div>
+          <div class="h2 mt-1 mb-0 text-primary">{{ num_active_tasks }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <div class="text-muted small">Completed tasks</div>
+          <div class="h2 mt-1 mb-0 text-success">{{ num_completed_tasks }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <div class="text-muted small">Workers</div>
+          <div class="h2 mt-1 mb-0">{{ num_workers }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="text-muted small">Task types</div>
+          <div class="h4 mt-1 mb-0">{{ num_task_types }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="text-muted small">Positions</div>
+          <div class="h4 mt-1 mb-0">{{ num_positions }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
