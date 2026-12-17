@@ -12,6 +12,5 @@ A Django web application for managing tasks in an IT team, tracking completion s
 ## Local Setup
 
 1. Create and activate a virtual environment (if needed) and install dependencies:
-   `bash
-   pip in
-2. stall -r requirements.txt
+   ```bash
+   pip install -r requirements.txt
