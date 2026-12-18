@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications — IT Company Task Manager{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 m-0">Notifications</h1>
+    <a href="{% url 'tasks:task-list' %}" class="btn btn-outline-secondary">Back to tasks</a>
+  </div>
+
+  <div class="list-group shadow-sm">
+    {% for item in notifications %}
+      <div class="list-group-item d-flex justify-content-between align-items-center {% if not item.is_read %}list-group-item-warning{% endif %}">
+        <div>
+          <div class="fw-semibold">
+            Task completed:
+            <a href="{% url 'tasks:task-detail' item.task.pk %}" class="text-decoration-none">
+              {{ item.task.name }}
+            </a>
+          </div>
+          <small class="text-muted">
+            Status: {% if item.is_read %}Read{% else %}Unread{% endif %}
+          </small>
+        </div>
+
+        {% if not item.is_read %}
+          <form method="post" action="{% url 'tasks:notification-read' item.pk %}" class="m-0">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-dark">Mark as read</button>
+          </form>
+        {% endif %}
+      </div>
+    {% empty %}
+      <div class="list-group-item text-center text-muted py-4">
+        No notifications yet.
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
