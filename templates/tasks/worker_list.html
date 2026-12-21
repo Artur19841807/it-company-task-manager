@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Workers</h1>
+  {% if workers %}
+    <ul>
+      {% for worker in workers %}
+        <li>
+          <a href="{% url 'tasks:worker-detail' worker.pk %}">{{ worker }}</a>
+          {% if worker.position %} — {{ worker.position }}{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No workers found.</p>
+  {% endif %}
+  <a href="{% url 'tasks:index' %}">Back to home</a>
+{% endblock %}

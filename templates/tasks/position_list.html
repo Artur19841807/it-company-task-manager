@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Positions</h1>
+  {% if positions %}
+    <ul>
+      {% for position in positions %}
+        <li>
+          <a href="{% url 'tasks:position-detail' position.pk %}">{{ position.name }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No positions found.</p>
+  {% endif %}
+  <a href="{% url 'tasks:index' %}">Back to home</a>
+{% endblock %}

@@ -3,11 +3,18 @@ from django.urls import path
 from tasks.views import (
     NotificationListView,
     NotificationMarkReadView,
+    PositionDetailView,
+    PositionListView,
     TaskCreateView,
+    TaskDeleteView,
     TaskDetailView,
     TaskListView,
     TaskToggleCompleteView,
+    TaskTypeDetailView,
+    TaskTypeListView,
     TaskUpdateView,
+    WorkerDetailView,
+    WorkerListView,
     index,
 )
 
@@ -31,5 +38,28 @@ urlpatterns = [
         "notifications/<int:pk>/read/",
         NotificationMarkReadView.as_view(),
         name="notification-read",
+    ),
+path(
+        "tasks/<int:pk>/delete/",
+        TaskDeleteView.as_view(),
+        name="task-delete",
+    ),
+    path("workers/", WorkerListView.as_view(), name="worker-list"),
+    path(
+        "workers/<int:pk>/",
+        WorkerDetailView.as_view(),
+        name="worker-detail",
+    ),
+    path("task-types/", TaskTypeListView.as_view(), name="task-type-list"),
+    path(
+        "task-types/<int:pk>/",
+        TaskTypeDetailView.as_view(),
+        name="task-type-detail",
+    ),
+    path("positions/", PositionListView.as_view(), name="position-list"),
+    path(
+        "positions/<int:pk>/",
+        PositionDetailView.as_view(),
+        name="position-detail",
     ),
 ]

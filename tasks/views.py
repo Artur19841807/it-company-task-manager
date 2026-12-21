@@ -5,7 +5,13 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
 from django.views import View
-from django.views.generic import CreateView, DetailView, ListView, UpdateView
+from django.views.generic import (
+    CreateView,
+    DeleteView,
+    DetailView,
+    ListView,
+    UpdateView,
+)
 
 from tasks.models import Notification, Position, Task, TaskType, Worker
 from tasks.forms import TaskForm, TaskUpdateForm
@@ -255,3 +261,61 @@ class NotificationMarkReadView(LoginRequiredMixin, View):
         notification.save(update_fields=["is_read"])
         messages.success(request, "Notification marked as read.")
         return redirect("tasks:notification-list")
+
+
+class TaskDeleteView(LoginRequiredMixin, DeleteView):
+    model = Task
+    template_name = "tasks/task_confirm_delete.html"
+    success_url = reverse_lazy("tasks:task-list")
+
+    def form_valid(self, form):
+        messages.success(self.request, "Task deleted successfully.")
+        return super().form_valid(form)
+
+
+class WorkerListView(LoginRequiredMixin, ListView):
+    model = Worker
+    template_name = "tasks/worker_list.html"
+    context_object_name = "workers"
+
+    def get_queryset(self):
+        return Worker.objects.select_related("position")
+
+
+class WorkerDetailView(LoginRequiredMixin, DetailView):
+    model = Worker
+    template_name = "tasks/worker_detail.html"
+    context_object_name = "worker"
+
+    def get_queryset(self):
+        return Worker.objects.select_related("position").prefetch_related(
+            "tasks",
+            "created_tasks",
+        )
+
+
+class TaskTypeListView(LoginRequiredMixin, ListView):
+    model = TaskType
+    template_name = "tasks/task_type_list.html"
+    context_object_name = "task_types"
+
+
+class TaskTypeDetailView(LoginRequiredMixin, DetailView):
+    model = TaskType
+    template_name = "tasks/task_type_detail.html"
+    context_object_name = "task_type"
+
+    def get_queryset(self):
+        return TaskType.objects.prefetch_related("tasks")
+
+
+class PositionListView(LoginRequiredMixin, ListView):
+    model = Position
+    template_name = "tasks/position_list.html"
+    context_object_name = "positions"
+
+
+class PositionDetailView(LoginRequiredMixin, DetailView):
+    model = Position
+    template_name = "tasks/position_detail.html"
+    context_object_name = "position"
