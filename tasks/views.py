@@ -9,6 +9,7 @@ from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
 from tasks.models import Notification, Position, Task, TaskType, Worker
 from tasks.forms import TaskForm, TaskUpdateForm
+from django.http import HttpResponseRedirect
 
 
 def _get_unread_notifications_count(user):
@@ -166,10 +167,7 @@ class TaskUpdateView(LoginRequiredMixin, CreatorRequiredMixin, UpdateView):
         return reverse("tasks:task-detail", kwargs={"pk": self.object.pk})
 
     def form_valid(self, form):
-        print("BEFORE SAVE:", repr(form.cleaned_data.get("deadline")), repr(form.instance.deadline))
         self.object = form.save()
-        print("AFTER FORM.SAVE:", repr(self.object.deadline))
-        from django.http import HttpResponseRedirect
         messages.success(self.request, "Task updated successfully.")
         return HttpResponseRedirect(self.get_success_url())
 
