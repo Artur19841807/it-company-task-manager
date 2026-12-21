@@ -38,7 +38,8 @@ def index(request):
         "num_task_types": num_task_types,
         "num_positions": num_positions,
         "num_visits": num_visits,
-        "unread_notifications_count": _get_unread_notifications_count(request.user),
+        "unread_notifications_count":
+            _get_unread_notifications_count(request.user),
     }
     return render(request, "tasks/index.html", context=context)
 
@@ -83,11 +84,13 @@ class TaskListView(LoginRequiredMixin, ListView):
                 task.row_class = "table-success"
                 task.badge_class = "bg-success"
             else:
-                type_name = (task.task_type.name if task.task_type else "").lower()
+                type_name = (
+                    (task.task_type.name if task.task_type else "").lower())
                 if "assign" in type_name or "доруч" in type_name:
                     task.row_class = "table-primary"
                     task.badge_class = "bg-primary"
-                elif "review" in type_name or "info" in type_name or "ознайом" in type_name:
+                elif ("review" in type_name or "info" in type_name
+                      or "ознайом" in type_name):
                     task.row_class = "table-secondary"
                     task.badge_class = "bg-secondary"
                 elif "approv" in type_name or "погодж" in type_name:
@@ -103,9 +106,11 @@ class TaskListView(LoginRequiredMixin, ListView):
         context = super().get_context_data(**kwargs)
         context["task_types"] = TaskType.objects.all()
         context["q"] = self.request.GET.get("q", "")
-        context["selected_task_type"] = self.request.GET.get("task_type", "")
+        context["selected_task_type"] = (
+            self.request.GET.get("task_type", ""))
         context["selected_status"] = self.request.GET.get("status", "")
-        context["unread_notifications_count"] = _get_unread_notifications_count(
+        context["unread_notifications_count"] =\
+            _get_unread_notifications_count(
             self.request.user
         )
         return context
@@ -128,8 +133,12 @@ class TaskDetailView(LoginRequiredMixin, DetailView):
         user = self.request.user
         is_assignee = task.assignees.filter(pk=user.pk).exists()
         context["is_creator"] = task.creator_id == user.pk
-        context["can_toggle_complete"] = task.creator_id == user.pk or is_assignee
-        context["unread_notifications_count"] = _get_unread_notifications_count(user)
+        context[
+            "can_toggle_complete"] = (
+                task.creator_id == user.pk or is_assignee)
+        context["unread_notifications_count"] =\
+            (_get_unread_notifications_count(user))
+
         return context
 
 
@@ -144,12 +153,13 @@ class TaskCreateView(LoginRequiredMixin, CreateView):
         messages.success(self.request, "Task created successfully.")
         return super().form_valid(form)
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context["unread_notifications_count"] = _get_unread_notifications_count(
-            self.request.user
-        )
-        return context
+
+def get_context_data(self, **kwargs):
+    context = super().get_context_data(**kwargs)
+    context["unread_notifications_count"] = (
+        _get_unread_notifications_count(self.request.user)
+    )
+    return context
 
 
 class CreatorRequiredMixin(UserPassesTestMixin):
@@ -173,7 +183,8 @@ class TaskUpdateView(LoginRequiredMixin, CreatorRequiredMixin, UpdateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["unread_notifications_count"] = _get_unread_notifications_count(
+        context[
+            "unread_notifications_count"] = _get_unread_notifications_count(
             self.request.user
         )
         return context
@@ -184,7 +195,10 @@ class TaskToggleCompleteView(LoginRequiredMixin, View):
         task = get_object_or_404(Task, pk=pk)
         is_assignee = task.assignees.filter(pk=request.user.pk).exists()
         if task.creator_id != request.user.pk and not is_assignee:
-            messages.error(request, "You do not have permission to change this task status.")
+            messages.error(
+                request,
+                "You do not have permission to change this task status.",
+            )
             return redirect("tasks:task-detail", pk=task.pk)
 
         was_completed = task.is_completed
@@ -210,6 +224,7 @@ class TaskToggleCompleteView(LoginRequiredMixin, View):
 
         return redirect("tasks:task-detail", pk=task.pk)
 
+
 class NotificationListView(LoginRequiredMixin, ListView):
     model = Notification
     template_name = "tasks/notification_list.html"
@@ -225,7 +240,8 @@ class NotificationListView(LoginRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["unread_notifications_count"] = _get_unread_notifications_count(
+        context[
+            "unread_notifications_count"] = _get_unread_notifications_count(
             self.request.user
         )
         return context
@@ -233,7 +249,8 @@ class NotificationListView(LoginRequiredMixin, ListView):
 
 class NotificationMarkReadView(LoginRequiredMixin, View):
     def post(self, request, pk):
-        notification = get_object_or_404(Notification, pk=pk, recipient=request.user)
+        notification = get_object_or_404(
+            Notification, pk=pk, recipient=request.user)
         notification.is_read = True
         notification.save(update_fields=["is_read"])
         messages.success(request, "Notification marked as read.")
