@@ -39,7 +39,7 @@ urlpatterns = [
         NotificationMarkReadView.as_view(),
         name="notification-read",
     ),
-path(
+    path(
         "tasks/<int:pk>/delete/",
         TaskDeleteView.as_view(),
         name="task-delete",
