@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.shortcuts import get_object_or_404, redirect, render
+from django.http import HttpResponseRedirect
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
 from django.views import View
@@ -15,7 +16,6 @@ from django.views.generic import (
 
 from tasks.models import Notification, Position, Task, TaskType, Worker
 from tasks.forms import TaskForm, TaskUpdateForm
-from django.http import HttpResponseRedirect
 
 
 def _get_unread_notifications_count(user):
@@ -263,7 +263,7 @@ class NotificationMarkReadView(LoginRequiredMixin, View):
         return redirect("tasks:notification-list")
 
 
-class TaskDeleteView(LoginRequiredMixin, DeleteView):
+class TaskDeleteView(LoginRequiredMixin, CreatorRequiredMixin, DeleteView):
     model = Task
     template_name = "tasks/task_confirm_delete.html"
     success_url = reverse_lazy("tasks:task-list")
@@ -277,6 +277,7 @@ class WorkerListView(LoginRequiredMixin, ListView):
     model = Worker
     template_name = "tasks/worker_list.html"
     context_object_name = "workers"
+    paginate_by = 10
 
     def get_queryset(self):
         return Worker.objects.select_related("position")
@@ -298,6 +299,7 @@ class TaskTypeListView(LoginRequiredMixin, ListView):
     model = TaskType
     template_name = "tasks/task_type_list.html"
     context_object_name = "task_types"
+    paginate_by = 10
 
 
 class TaskTypeDetailView(LoginRequiredMixin, DetailView):
@@ -313,6 +315,7 @@ class PositionListView(LoginRequiredMixin, ListView):
     model = Position
     template_name = "tasks/position_list.html"
     context_object_name = "positions"
+    paginate_by = 10
 
 
 class PositionDetailView(LoginRequiredMixin, DetailView):

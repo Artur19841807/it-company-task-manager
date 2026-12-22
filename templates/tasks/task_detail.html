@@ -8,6 +8,7 @@
     <div class="d-flex gap-2">
       {% if is_creator %}
         <a href="{% url 'tasks:task-update' task.pk %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'tasks:task-delete' task.pk %}" class="btn btn-danger">Delete</a>
       {% endif %}
       <a href="{% url 'tasks:task-list' %}" class="btn btn-outline-secondary">Back to list</a>
     </div>
