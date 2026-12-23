@@ -68,8 +68,8 @@ class TaskListView(LoginRequiredMixin, ListView):
 
         if query:
             queryset = queryset.filter(name__icontains=query)
-        if task_type:
-            queryset = queryset.filter(task_type_id=task_type)
+        if task_type and task_type.isdigit():
+            queryset = queryset.filter(task_type_id=int(task_type))
         if status == "completed":
             queryset = queryset.filter(is_completed=True)
         elif status == "active":
@@ -91,7 +91,8 @@ class TaskListView(LoginRequiredMixin, ListView):
                 task.badge_class = "bg-success"
             else:
                 type_name = (
-                    (task.task_type.name if task.task_type else "").lower())
+                    (task.task_type.name if task.task_type else "").lower()
+                )
                 if "assign" in type_name or "доруч" in type_name:
                     task.row_class = "table-primary"
                     task.badge_class = "bg-primary"
@@ -110,14 +111,16 @@ class TaskListView(LoginRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        task_type = self.request.GET.get("task_type", "").strip()
         context["task_types"] = TaskType.objects.all()
         context["q"] = self.request.GET.get("q", "")
-        context["selected_task_type"] = (
-            self.request.GET.get("task_type", ""))
+        context[
+            "selected_task_type"] = task_type if task_type.isdigit() else ""
         context["selected_status"] = self.request.GET.get("status", "")
-        context["unread_notifications_count"] =\
+        context["unread_notifications_count"] = (
             _get_unread_notifications_count(
-            self.request.user
+                self.request.user
+            )
         )
         return context
 

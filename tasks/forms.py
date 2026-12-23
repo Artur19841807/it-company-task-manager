@@ -18,20 +18,28 @@ class TaskForm(forms.ModelForm):
 
     class Meta:
         model = Task
-        fields = ["name", "description", "deadline", "task_type", "assignees"]
+        fields = [
+            "name",
+            "description",
+            "deadline",
+            "task_type",
+            "priority",
+            "assignees",
+        ]
         widgets = {
             "name": forms.TextInput(attrs={"class": "form-control"}),
             "description": forms.Textarea(
                 attrs={"class": "form-control", "rows": 4}
             ),
             "task_type": forms.Select(attrs={"class": "form-select"}),
+            "priority": forms.Select(attrs={"class": "form-select"}),
             "assignees": forms.SelectMultiple(
                 attrs={"class": "form-select", "size": 5}
             ),
         }
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def init(self, *args, **kwargs):
+        super().init(*args, **kwargs)
         if self.instance and self.instance.pk and self.instance.deadline:
             self.initial["deadline"] = (
                 self.instance.deadline.strftime("%Y-%m-%dT%H:%M")
@@ -45,6 +53,7 @@ class TaskUpdateForm(TaskForm):
             "description",
             "deadline",
             "task_type",
+            "priority",
             "assignees",
             "is_completed",
         ]

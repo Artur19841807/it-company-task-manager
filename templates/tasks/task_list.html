@@ -49,6 +49,7 @@
           <th>Type</th>
           <th>Deadline</th>
           <th>Status</th>
+          <th>Priority</th>
           <th>Creator</th>
           <th>Assignees</th>
         </tr>
@@ -73,6 +74,7 @@
               {% else %}
                 In progress
               {% endif %}
+            <td>{{ task.get_priority_display|default:task.priority|default:"Medium" }}</td>
             </td>
             <td>{{ task.creator.username|default:"—" }}</td>
             <td>
@@ -85,10 +87,29 @@
           </tr>
         {% empty %}
           <tr>
-            <td colspan="6" class="text-center text-muted py-4">No tasks found.</td>
+            <td colspan="7" class="text-center text-muted py-4">No tasks found.</td>
           </tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
+{% if is_paginated %}
+  <nav aria-label="Tasks pagination" class="mt-4">
+    <ul class="pagination justify-content-center mb-0">
+      {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ q|urlencode }}&task_type={{ selected_task_type|urlencode }}&status={{ selected_status|urlencode }}">Previous</a>
+        </li>
+      {% endif %}
+      <li class="page-item disabled">
+        <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      </li>
+      {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ q|urlencode }}&task_type={{ selected_task_type|urlencode }}&status={{ selected_status|urlencode }}">Next</a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}
 {% endblock %}
