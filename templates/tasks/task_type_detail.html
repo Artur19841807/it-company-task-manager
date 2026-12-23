@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>{{ task_type.name }}</h1>
+
+  <h2>Tasks</h2>
+  <ul>
+    {% for task in task_type.tasks.all %}
+      <li><a href="{% url 'tasks:task-detail' task.pk %}">{{ task.name }}</a></li>
+    {% empty %}
+      <li>No tasks for this type.</li>
+    {% endfor %}
+  </ul>
+
+  <a href="{% url 'tasks:task-type-list' %}">Back to task types</a>
+{% endblock %}

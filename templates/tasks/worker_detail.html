@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>{{ worker }}</h1>
+  <p>Username: {{ worker.username }}</p>
+  {% if worker.position %}
+    <p>Position: {{ worker.position }}</p>
+  {% endif %}
+
+  <h2>Assigned tasks</h2>
+  <ul>
+    {% for task in worker.tasks.all %}
+      <li><a href="{% url 'tasks:task-detail' task.pk %}">{{ task.name }}</a></li>
+    {% empty %}
+      <li>No assigned tasks.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Created tasks</h2>
+  <ul>
+    {% for task in worker.created_tasks.all %}
+      <li><a href="{% url 'tasks:task-detail' task.pk %}">{{ task.name }}</a></li>
+    {% empty %}
+      <li>No created tasks.</li>
+    {% endfor %}
+  </ul>
+
+  <a href="{% url 'tasks:worker-list' %}">Back to workers</a>
+{% endblock %}

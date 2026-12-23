@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Workers</h1>
+  {% if workers %}
+    <ul>
+      {% for worker in workers %}
+        <li>
+          <a href="{% url 'tasks:worker-detail' worker.pk %}">{{ worker }}</a>
+          {% if worker.position %} - {{ worker.position }}{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No workers found.</p>
+  {% endif %}
+
+  {% if is_paginated %}
+    <nav aria-label="Pagination">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+      {% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+
+  <a href="{% url 'tasks:index' %}">Back to home</a>
+{% endblock %}
